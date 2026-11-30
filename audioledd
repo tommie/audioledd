@@ -78,9 +78,18 @@ class Leds:
     def attached_cards(self, group):
         """Returns the ALSA card numbers with controls attached to the group.
 
-        The kernel creates a cardN directory per attached card.
+        The kernel creates a cardN directory for every card. Its list file
+        names the controls attached to the group, and is empty if there are
+        none.
         """
-        return {p.name.removeprefix("card") for p in (self._dir / group).glob("card*")}
+        cards = set()
+        for path in (self._dir / group).glob("card*/list"):
+            try:
+                if path.read_text().strip():
+                    cards.add(path.parent.name.removeprefix("card"))
+            except OSError:
+                pass
+        return cards
 
     def set_mode(self, group, mode):
         cur = self._modes.get(group) or self._mode_path(group).read_text().strip()

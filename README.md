@@ -24,7 +24,7 @@ happens entirely in PipeWire, so the LEDs stay dark.
 and per group:
 
 * 💻 default device is on a card attached to the group
-  (`ctl-led/<group>/cardN`): `follow-mute`, so the kernel drives the LED as
+  (its `ctl-led/<group>/cardN/list` isn't empty): `follow-mute`, so the kernel drives the LED as
   usual;
 * 🎧 otherwise: `on`/`off` mirroring the device's mute state.
 
